@@ -115,6 +115,12 @@ export default function Window({ application, file }) {
   });
   window.add_action(run_action);
 
+  // Scale window width to the number of visible options so that
+  // ≤2 browsers don't leave a mostly-empty 772 px strip.
+  const cols = Math.min(options.length, 5);
+  const width = Math.max(360, cols * 134 + (cols - 1) * 12 + 24 + 30);
+  window.set_default_size(width, 218);
+
   window.present();
 
   return { window };
